@@ -1,0 +1,19 @@
+{{# Renders one styled form control. Pass type/name/placeholder/value/required.
+    ponytail: type="projects" hardcodes the projects loop rather than taking slot
+    markup — paired partial calls collide with the unpaired ones here. Generalise
+    to a passed-in collection handle if a second entry-picker ever shows up. #}}
+
+{{ if type == "textarea" }}
+    <textarea name="{{ name }}" placeholder="{{ placeholder }}" rows="{{ rows ?? 4 }}" {{ if required }}required{{ /if }}
+        class="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-white">{{ value }}</textarea>
+{{ elseif type == "projects" }}
+    <select name="{{ name }}" multiple
+        class="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-white">
+        {{ collection:projects }}
+        <option value="{{ id }}" {{ if slug == value }}selected{{ /if }}>{{ title }}</option>
+        {{ /collection:projects }}
+    </select>
+{{ else }}
+    <input type="{{ type ?? 'text' }}" name="{{ name }}" placeholder="{{ placeholder }}" value="{{ value }}" {{ if required }}required{{ /if }}
+        class="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-white">
+{{ /if }}

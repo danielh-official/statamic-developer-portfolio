@@ -3,7 +3,7 @@
         <a href="/" class="text-sm text-zinc-500 hover:text-zinc-950 dark:hover:text-white">&larr; All projects</a>
 
         <h1 class="mt-4 text-4xl font-semibold tracking-tight text-zinc-950 dark:text-white">Contact</h1>
-        <p class="mt-2 text-lg text-zinc-600 dark:text-zinc-400">Ask a general question, or check off the project(s) you're interested in.</p>
+        <p class="mt-2 text-lg text-zinc-600 dark:text-zinc-400">Ask a question.</p>
 
         {{ form:inquiry }}
             {{ if errors }}
@@ -16,25 +16,19 @@
                 <p class="mt-4 text-sm text-emerald-600">Thanks — your inquiry has been sent.</p>
             {{ else }}
                 <div class="mt-8 grid gap-4 sm:grid-cols-2">
-                    <input type="text" name="name" placeholder="Name" value="{{ old:name }}" required
-                        class="rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-white">
-                    <input type="email" name="email" placeholder="Email" value="{{ old:email }}" required
-                        class="rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-white">
+                    {{ partial:partials/field name="name" placeholder="Name" value="{{ old:name }}" required="true" }}
+                    {{ partial:partials/field type="email" name="email" placeholder="Email" value="{{ old:email }}" required="true" }}
                 </div>
 
                 <fieldset class="mt-4">
                     <legend class="text-sm font-medium text-zinc-950 dark:text-white">Project(s) (optional)</legend>
-                    <select name="projects[]" multiple
-                        class="mt-2 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-white">
-                        {{ collection:projects }}
-                        <option value="{{ id }}" {{ if slug == get:project }}selected{{ /if }}>{{ title }}</option>
-                        {{ /collection:projects }}
-                    </select>
+                    {{ partial:partials/field type="projects" name="projects[]" value="{{ get:project }}" }}
                     <p class="mt-1 text-xs text-zinc-500">Cmd/Ctrl-click to select multiple.</p>
                 </fieldset>
 
-                <textarea name="message" placeholder="Message" rows="4" required
-                    class="mt-4 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-white">{{ old:message }}</textarea>
+                <div class="mt-4">
+                    {{ partial:partials/field type="textarea" name="message" placeholder="Message" value="{{ old:message }}" required="true" }}
+                </div>
                 <button type="submit"
                     class="mt-4 rounded-lg bg-zinc-950 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200">
                     Send Inquiry
