@@ -1,0 +1,25 @@
+title: Inquiry
+honeypot: honeypot
+store: true
+email:
+  -
+    to: hello@example.com
+    from: '{{ email }}'
+    subject: 'New inquiry{{ if projects }}: {{ projects }}{{ /if }}'
+    view: null
+fields:
+  name:
+    type: text
+    display: Name
+    validate: required
+  email:
+    type: text
+    display: Email
+    validate: required|email
+  projects:
+    type: text
+    display: Projects
+  message:
+    type: textarea
+    display: Message
+    validate: required

@@ -20,5 +20,10 @@
         <div class="mt-8 text-lg/7 text-pretty text-zinc-600 dark:text-zinc-400 [&_:where(h1,h2,h3,h4,h5,h6)]:font-semibold [&_:where(h1,h2,h3,h4,h5,h6)]:tracking-tight [&_:where(h1,h2,h3,h4,h5,h6)]:text-zinc-950 dark:[&_:where(h1,h2,h3,h4,h5,h6)]:text-white [&_a]:font-medium [&_a]:underline [&_p+p]:mt-4 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-5">
             {{ content }}
         </div>
+
+        <a href="/contact?project={{ title | urlencode }}"
+            class="mt-8 inline-block rounded-lg bg-zinc-950 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200">
+            Request a Demo
+        </a>
     </main>
 </div>
