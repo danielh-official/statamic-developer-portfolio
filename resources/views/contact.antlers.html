@@ -1,9 +1,7 @@
 <div class="min-h-dvh bg-zinc-50 px-6 py-16 dark:bg-zinc-950">
     <main class="mx-auto w-full max-w-3xl">
-        <a href="/" class="text-sm text-zinc-500 hover:text-zinc-950 dark:hover:text-white">&larr; All projects</a>
-
-        <h1 class="mt-4 text-4xl font-semibold tracking-tight text-zinc-950 dark:text-white">Contact</h1>
-        <p class="mt-2 text-lg text-zinc-600 dark:text-zinc-400">Ask a question.</p>
+        <h1 class="text-4xl font-semibold tracking-tight text-zinc-950 dark:text-white">{{ title }}</h1>
+        <div class="mt-2 text-lg text-zinc-600 dark:text-zinc-400">{{ content }}</div>
 
         {{ form:inquiry }}
             {{ if errors }}

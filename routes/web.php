@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::statamic('contact', 'contact', [
-    'title' => 'Contact',
-]);
+// Pages are entries in the `pages` collection, routed by its structure tree.
+// Route::statamic('example', 'example-view', [
+//    'title' => 'Example'
+// ]);
