@@ -6,12 +6,6 @@ tabs:
       -
         fields:
           -
-            handle: template
-            field:
-              type: template
-              display: Template
-              localizable: true
-          -
             handle: featured_image
             field:
               container: assets
