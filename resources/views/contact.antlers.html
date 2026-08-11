@@ -24,16 +24,14 @@
 
                 <fieldset class="mt-4">
                     <legend class="text-sm font-medium text-zinc-950 dark:text-white">Project(s) (optional)</legend>
-                    <div id="project-checkboxes" class="mt-2 flex flex-wrap gap-4">
+                    <select name="projects[]" multiple
+                        class="mt-2 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-white">
                         {{ collection:projects }}
-                        <label class="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
-                            <input type="checkbox" value="{{ title }}" {{ if title == get:project }}checked{{ /if }}>
-                            {{ title }}
-                        </label>
+                        <option value="{{ id }}" {{ if slug == get:project }}selected{{ /if }}>{{ title }}</option>
                         {{ /collection:projects }}
-                    </div>
+                    </select>
+                    <p class="mt-1 text-xs text-zinc-500">Cmd/Ctrl-click to select multiple.</p>
                 </fieldset>
-                <input type="hidden" name="projects" id="projects-field" value="{{ get:project }}">
 
                 <textarea name="message" placeholder="Message" rows="4" required
                     class="mt-4 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-white">{{ old:message }}</textarea>
@@ -41,13 +39,6 @@
                     class="mt-4 rounded-lg bg-zinc-950 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200">
                     Send Inquiry
                 </button>
-
-                <script>
-                    document.getElementById('project-checkboxes').addEventListener('change', function () {
-                        var checked = Array.from(this.querySelectorAll('input:checked')).map(function (el) { return el.value });
-                        document.getElementById('projects-field').value = checked.join(', ');
-                    });
-                </script>
             {{ /if }}
         {{ /form:inquiry }}
     </main>

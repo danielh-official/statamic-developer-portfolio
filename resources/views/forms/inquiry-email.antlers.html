@@ -1,0 +1,13 @@
+{{ fields }}
+    <b>{{ display }}:</b>
+    {{ if value }}
+        {{ if fieldtype == "entries" }}
+            {{ value }}{{ title }}{{ unless last }}, {{ /unless }}{{ /value }}
+        {{ elseif value|is_iterable }}
+            {{ value | json | sanitize }}
+        {{ else }}
+            {{ value | sanitize | nl2br }}
+        {{ /if }}
+    {{ /if }}
+    <br>
+{{ /fields }}

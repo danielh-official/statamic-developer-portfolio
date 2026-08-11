@@ -1,27 +1,32 @@
 tabs:
   main:
     display: Main
-    fields:
+    sections:
       -
-        handle: name
-        field:
-          type: text
-          display: Name
-          validate: required
-      -
-        handle: email
-        field:
-          type: text
-          display: Email
-          validate: required|email
-      -
-        handle: projects
-        field:
-          type: text
-          display: Projects
-      -
-        handle: message
-        field:
-          type: textarea
-          display: Message
-          validate: required
+        fields:
+          -
+            handle: name
+            field:
+              type: text
+              display: Name
+              validate: required
+          -
+            handle: email
+            field:
+              type: text
+              display: Email
+              validate: required|email
+              listable: true
+          -
+            handle: projects
+            field:
+              type: entries
+              display: Projects
+              collections:
+                - projects
+          -
+            handle: message
+            field:
+              type: textarea
+              display: Message
+              validate: required
