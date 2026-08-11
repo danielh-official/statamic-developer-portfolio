@@ -37,27 +37,57 @@ Set up a `projects` collection with fields for:
 
 ## How Are These Requirements Met?
 
+The decisions behind each requirement, and where the implementation diverges from the brief above. Views are Antlers throughout — there is no Blade in this project.
+
 ### **Project Showcase Collection (Statamic)**
 
-1. Create a 'projects' collection in Statamic. Each item in a collection uses a blueprint.
-2. In the control panel, click the three dots next to "Save & Publish" and select "Edit Blueprint" to add fields for Project Name, Tagline, Featured Image, Tech Stack (as a taxonomy), and a Markdown/Bard field for detailed content where necessary.
-    - For "Tech Stack", you need to create a taxonomy. If you want to be able to create a new taxonomy term on the fly, make sure to check the "Allow Creating New Terms" option in the taxonomy settings.
+A `projects` collection whose `project` blueprint holds Project Name, Tagline, Featured Image, Tech Stack and a Markdown content field. Blueprints are edited in the control panel — the three dots next to **Save & Publish** → **Edit Blueprint** — and land on disk at `resources/blueprints/collections/projects/project.yaml`.
+
+**Shared fields live in a fieldset.** `title`, `content`, `template` and `slug` are defined once in `resources/fieldsets/common.yaml` and referenced per-field from both the page and project blueprints:
+
+```yaml
+- handle: title
+  field: common.title
+```
+
+**Tech Stack is a taxonomy**, not a tag list, so terms get their own URLs (`route: '/tech-stack/{slug}'` in `content/taxonomies/tech_stack.yaml`).
+
+_Allow Creating New Terms_ is a config option on the **terms fieldtype inside the blueprint**, not on the taxonomy — it defaults to on.
 
 ### **Dynamic "Request a Demo" or "Contact" Form (Laravel)**
 
-1. In the pages collection, add a "Contact" page.
-2. Navigate to Tools > Forms (if using Pro) and click "Create Form". Name it whatever you like (e.g., "Inquiry"). If not using pro, you have to hard code more features. See the [Statamic Forms Documentation](https://statamic.dev/forms) for more information.
-3. A form also has a blueprint. Click on the three dots on your form and click "Edit Blueprint" to add fields for Name, Email, and Message. You can also add a dropdown for the project they are interested in.
+Statamic's built-in Forms rather than a hand-rolled Laravel controller.
 
-### **Taxonomy Filtering (Antlers / Blade)**
+**Solo allows exactly one form.** A second one requires Pro. The gate is `authorizeProIf(Form::all()->count() >= 1)` in Statamic's `FormsController`; the **Create Form** button won't appear otherwise.
 
-1. For this, you can use any JS framework, but I use Alpine.js, because it pairs well with Laravel. Install it via npm and then update resources/js/app.js to include Alpine.
-2. In the Antlers template where you store the projects, you can use the `{{ taxonomy:tech_stack }}` tag to loop through the tech stack terms and create filter buttons. When a button is clicked, you can use Alpine.js to filter the displayed projects based on the selected tech stack.
+Form config and form fields live in two different files, and only one of them defines field types:
+
+| File                                      | Holds                                                          |
+| ----------------------------------------- | -------------------------------------------------------------- |
+| `resources/forms/inquiry.yaml`            | `store`, `honeypot`, `email` (`to`, `from`, `subject`, `html`) |
+| `resources/blueprints/forms/inquiry.yaml` | the fields                                                     |
+
+A `fields:` block in the _form_ YAML is inert. Submissions then store as `{}` with no error raised.
+
+The form carries an `entries` relationship field for the project being asked about. That augments to a query builder, which Statamic's automagic email template cannot stringify, so `resources/views/forms/inquiry-email.antlers.html` renders it explicitly. Mail is `MAIL_MAILER=log` and `to:` is still a placeholder.
+
+### **Taxonomy Filtering (Antlers)**
+
+`{{ taxonomy:tech_stack }}` renders the filter buttons; Alpine toggles `x-show` on the project list. Alpine is imported in `resources/js/site.js` — the Statamic starter's entry point, not Laravel's `app.js`.
+
+The user can also click on a tech stack to visit its page.
 
 ### **Custom API Route (Laravel)**
 
-1. In your Laravel API routes file (routes/api.php), create a new route for your API endpoint. For example:
-   ```php
-   Route::get('/api/projects/stats', [ProjectStatsController::class, 'index']);
-   ```
-2. Create a new controller (e.g., `ProjectStatsController`) and implement the `index` method to fetch the project entries from the Statamic collection and return the desired statistics as JSON. You can use `Statamic\Entries\Entry::whereCollection('projects')` to retrieve the entries.
+`GET /api/projects/stats` → `{"total":2,"tech_stack":{"laravel":1,"react":1,"react-native":1,"ios":1,"android":1}}`
+
+Three corrections to the brief above, each of which costs time to discover:
+
+1. **`Statamic\Facades\Entry`, not `Statamic\Entries\Entry`.** The class has no `whereCollection()` static method; the facade does.
+2. **Don't repeat the prefix.** Laravel's `api:` routing already applies `/api`, so the route is `Route::get('projects/stats', ...)`. Writing `/api/projects/stats` there produces `/api/api/projects/stats`.
+3. **`routes/api.php` doesn't exist in a fresh Laravel 11+ skeleton.** It needs an `api:` line in `withRouting()` in `bootstrap/app.php`. (`php artisan install:api` also works, but drags in Sanctum, which nothing here needs.)
+    - **Note**: Sanctum is for applying authentication to APIs, but I settle for making it a public API and _rate limiting_ it instead.
+
+**The endpoint is rate limited**, because the `api` middleware group carries no throttle by default in Laravel 11+ — `throttle:` is only applied if `throttleApi()` is called. A named limiter registered in `AppServiceProvider` caps it at one request per 10 seconds per IP.
+
+`tests/Feature/ProjectStatsApiTest.php` covers both: the payload is asserted against the content files on disk rather than against the Stache that produced it, and the 429 is asserted directly.
