@@ -1,0 +1,24 @@
+<div class="min-h-dvh bg-zinc-50 px-6 py-16 dark:bg-zinc-950">
+    <main class="mx-auto w-full max-w-3xl">
+        <a href="/" class="text-sm text-zinc-500 hover:text-zinc-950 dark:hover:text-white">&larr; All projects</a>
+
+        <h1 class="mt-4 text-4xl font-semibold tracking-tight text-zinc-950 dark:text-white">{{ title }}</h1>
+        {{ if tagline }}<p class="mt-2 text-lg text-zinc-600 dark:text-zinc-400">{{ tagline }}</p>{{ /if }}
+
+        {{ if tech_stack }}
+            <p class="mt-4 font-mono text-xs tracking-wide text-zinc-500 uppercase">
+                {{ tech_stack }}<a href="/tech-stack/{{ slug }}">{{ title }}</a>{{ unless last }} · {{ /unless }}{{ /tech_stack }}
+            </p>
+        {{ /if }}
+
+        {{ if featured_image }}
+            {{ featured_image }}
+                <img src="{{ url }}" alt="{{ title }}" class="mt-8 w-full rounded-2xl">
+            {{ /featured_image }}
+        {{ /if }}
+
+        <div class="mt-8 text-lg/7 text-pretty text-zinc-600 dark:text-zinc-400 [&_:where(h1,h2,h3,h4,h5,h6)]:font-semibold [&_:where(h1,h2,h3,h4,h5,h6)]:tracking-tight [&_:where(h1,h2,h3,h4,h5,h6)]:text-zinc-950 dark:[&_:where(h1,h2,h3,h4,h5,h6)]:text-white [&_a]:font-medium [&_a]:underline [&_p+p]:mt-4 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-5">
+            {{ content }}
+        </div>
+    </main>
+</div>

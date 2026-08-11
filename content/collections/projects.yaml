@@ -1,4 +1,6 @@
 title: Projects
+route: '/projects/{slug}'
+template: projects.show
 taxonomies:
   - tech_stack
 revisions: false
