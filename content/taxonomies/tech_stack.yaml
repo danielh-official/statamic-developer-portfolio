@@ -1,1 +1,3 @@
 title: 'Tech Stack'
+route: '/tech-stack/{slug}'
+

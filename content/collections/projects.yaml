@@ -1,4 +1,6 @@
 title: Projects
+taxonomies:
+  - tech_stack
 revisions: false
 date_behavior:
   past: public
