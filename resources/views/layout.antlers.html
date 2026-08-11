@@ -8,7 +8,13 @@
         {{ vite src="resources/js/site.js|resources/css/site.css" }}
     </head>
     <body class="antialiased bg-zinc-100 font-sans leading-normal text-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
-        {{ partial:partials/nav }}
+        <div class="bg-zinc-50 px-6 pt-8 dark:bg-zinc-950">
+            <nav class="mx-auto flex w-full max-w-3xl gap-4 text-sm text-zinc-500">
+                {{ nav:main }}
+                <a href="{{ url }}" class="hover:text-zinc-950 dark:hover:text-white">{{ title }}</a>
+                {{ /nav:main }}
+            </nav>
+        </div>
         {{ template_content }}
     </body>
 </html>
