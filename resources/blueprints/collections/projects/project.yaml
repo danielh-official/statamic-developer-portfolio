@@ -13,11 +13,7 @@ tabs:
               display: 'Featured Image'
           -
             handle: title
-            field:
-              type: text
-              required: true
-              validate:
-                - required
+            field: common.title
           -
             handle: tagline
             field:
@@ -32,11 +28,7 @@ tabs:
                 - tech_stack
           -
             handle: content
-            field:
-              type: markdown
-              display: Content
-              localizable: true
-              escape_markup: true
+            field: common.content
   sidebar:
     display: Sidebar
     sections:
@@ -44,7 +36,4 @@ tabs:
         fields:
           -
             handle: slug
-            field:
-              type: slug
-              localizable: true
-              validate: 'max:200'
+            field: common.slug

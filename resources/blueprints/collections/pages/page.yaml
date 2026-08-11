@@ -7,24 +7,13 @@ tabs:
         fields:
           -
             handle: title
-            field:
-              type: text
-              required: true
-              validate:
-                - required
+            field: common.title
           -
             handle: content
-            field:
-              type: markdown
-              display: Content
-              localizable: true
-              escape_markup: true
+            field: common.content
           -
             handle: template
-            field:
-              type: template
-              display: Template
-              localizable: true
+            field: common.template
   sidebar:
     display: Sidebar
     sections:
@@ -32,7 +21,4 @@ tabs:
         fields:
           -
             handle: slug
-            field:
-              type: slug
-              localizable: true
-              validate: 'max:200'
+            field: common.slug
