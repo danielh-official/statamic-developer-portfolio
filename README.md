@@ -2,6 +2,11 @@
 
 This project demonstrates how to build a developer portfolio on Statamic, leveraging its flat-file CMS capabilities while integrating dynamic features through Laravel.
 
+> [!NOTE]
+> A developer portfolio is chosen for simplicity.
+>
+> Realistically, you're more likely to build a company's website with this, due to the fact that Statamic Pro costs at least $349 per site.
+
 ## Goal
 
 Instead of building a typical blog, build a dynamic portfolio where your work is managed via Statamic’s flat-file CMS, while dynamic features (like project interest forms or GitHub stats) use native Laravel routes and controllers.
